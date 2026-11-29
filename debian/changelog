@@ -1,0 +1,17 @@
+nitrux-apparmor-profiles (0.0.3) nitrux; urgency=medium
+
+  * Add profiles for hyprpaper, hyprsunset, nx-apphubd, and the Maui Bluetooth OBEX agent.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Sun, 29 Nov 2026 02:31:59 -0500
+
+nitrux-apparmor-profiles (0.0.2) nitrux; urgency=medium
+
+  * Add an AppArmor profile for HCVL.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Sun, 29 Nov 2026 02:26:00 -0600
+
+nitrux-apparmor-profiles (0.0.1) nitrux; urgency=medium
+
+  * Add AppArmor profiles for Nitrux applications and their helpers.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Sun, 29 Nov 2026 02:04:00 -0600

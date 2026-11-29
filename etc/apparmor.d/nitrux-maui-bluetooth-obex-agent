@@ -1,0 +1,12 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile nitrux-maui-bluetooth-obex-agent /usr/bin/maui-bluetooth-obex-agent flags=(default_allow) {
+    audit deny /dev/{mem,kmem} rw,
+    audit deny @{PROC}/kcore r,
+    audit deny /sys/kernel/security/apparmor/** w,
+
+    /** pix,
+
+    include if exists <local/nitrux-maui-bluetooth-obex-agent>
+}

@@ -1,0 +1,15 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile nitrux-qmlogout /usr/bin/qmlogout flags=(default_allow) {
+    # Keep direct kernel memory access outside this application.
+    audit deny /dev/{mem,kmem} rw,
+    audit deny @{PROC}/kcore r,
+    audit deny /sys/kernel/security/apparmor/** w,
+    audit deny /dev/{sd[a-z]*,nvme[0-9]*n[0-9]*,mmcblk[0-9]*} w,
+
+    # Select a child executable’s profile when installed; otherwise keep this one.
+    /** pix,
+
+    include if exists <local/nitrux-qmlogout>
+}

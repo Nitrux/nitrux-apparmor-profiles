@@ -1,0 +1,13 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile nitrux-valenz /usr/bin/valenz flags=(default_allow) {
+    # Keep direct kernel memory access outside this application.
+    audit deny /dev/{mem,kmem} rw,
+    audit deny @{PROC}/kcore r,
+
+    # Launch programs under their own policy, including an ordinary login shell.
+    /** pux,
+
+    include if exists <local/nitrux-valenz>
+}

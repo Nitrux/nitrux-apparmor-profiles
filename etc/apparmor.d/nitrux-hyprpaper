@@ -1,0 +1,13 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile nitrux-hyprpaper /usr/bin/hyprpaper flags=(default_allow) {
+    audit deny /dev/{mem,kmem} rw,
+    audit deny @{PROC}/kcore r,
+    audit deny /sys/kernel/security/apparmor/** w,
+    audit deny @{HOME}/{.ssh,.gnupg}/** wkl,
+
+    /** pix,
+
+    include if exists <local/nitrux-hyprpaper>
+}

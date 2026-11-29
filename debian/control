@@ -1,0 +1,13 @@
+Source: nitrux-apparmor-profiles
+Section: admin
+Priority: optional
+Maintainer: Uri Herrera <uri_herrera@nxos.org>
+Build-Depends: debhelper-compat (= 13), dh-apparmor, apparmor (>= 4)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: nitrux-apparmor-profiles
+Architecture: all
+Depends: ${misc:Depends}, apparmor (>= 4)
+Description: AppArmor profiles for Nitrux applications
+ Application-specific restrictions for the Nitrux desktop and its helpers.

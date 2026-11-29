@@ -1,0 +1,16 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile nitrux-nudge-osd /usr/bin/nudge-osd flags=(default_allow) {
+    # Keep direct kernel memory access outside this application.
+    audit deny /dev/{mem,kmem} rw,
+    audit deny @{PROC}/kcore r,
+    audit deny /sys/kernel/security/apparmor/** w,
+    audit deny @{HOME}/{.ssh,.gnupg}/** rwkl,
+    audit deny @{HOME}/.config/autostart/** wkl,
+
+    # Select a child executable’s profile when installed; otherwise keep this one.
+    /** pix,
+
+    include if exists <local/nitrux-nudge-osd>
+}

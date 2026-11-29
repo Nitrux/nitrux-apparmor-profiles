@@ -1,0 +1,9 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_test:
+	apparmor_parser --skip-kernel-load --skip-cache --kernel-features /etc/apparmor.d/abi/4.0 etc/apparmor.d/nitrux-*
+
+execute_after_dh_install:
+	set -e; for profile in etc/apparmor.d/nitrux-*; do dh_apparmor --profile-name="$${profile##*/}"; done
