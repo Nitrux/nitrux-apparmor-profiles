@@ -1,7 +1,7 @@
 abi <abi/4.0>,
 include <tunables/global>
 
-profile nitrux-vxm /usr/bin/vxm flags=(default_allow) {
+profile nitrux-vxm /usr/bin/{vxm,vxm-gui} flags=(default_allow) {
     # Keep direct kernel memory access outside this application.
     audit deny /dev/{mem,kmem} rw,
     audit deny @{PROC}/kcore r,
