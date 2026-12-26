@@ -1,0 +1,12 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile nitrux-eacv2-openrc /{etc/init.d/easyanticheat_eos,usr/bin/eacv2-nx,usr/libexec/eacv2-nx-prepare,usr/libexec/eacv2-openrc-activate,usr/libexec/eacv2-openrc/compat/systemctl} flags=(default_allow) {
+    audit deny /dev/{mem,kmem} rw,
+    audit deny @{PROC}/kcore r,
+    audit deny /sys/kernel/security/apparmor/** w,
+
+    /** pix,
+
+    include if exists <local/nitrux-eacv2-openrc>
+}

@@ -1,3 +1,11 @@
+nitrux-apparmor-profiles (0.0.5) nitrux; urgency=medium
+
+  * Add AppArmor profiles for eacv2-openrc and Waydroid host executables.
+  * Add an AppArmor profile for the Maui Bluetooth pairing agent.
+  * Add an AppArmor profile for Maui Agenda.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Fri, 25 Dec 2026 19:42:41 -0600
+
 nitrux-apparmor-profiles (0.0.4) nitrux; urgency=medium
 
   * Extend the VxM AppArmor profile to cover vxm-gui.
