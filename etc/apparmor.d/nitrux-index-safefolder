@@ -1,0 +1,50 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+profile nitrux-index-safefolder /usr/{libexec,lib/@{multiarch}/libexec}/index/index-safefolder flags=(attach_disconnected,mediate_deleted) {
+    include <abstractions/base>
+
+    # Inherited socket pair and local FUSE communication. No network clients.
+    unix,
+    deny ptrace (readby, tracedby),
+    signal (receive) peer=nitrux-index,
+    signal (send, receive) peer=nitrux-index-safefolder,
+    signal (send) set=(chld) peer=nitrux-index,
+
+    # The helper maps only its caller into a new user namespace.
+    userns,
+    capability sys_admin,
+    capability setuid,
+    capability setgid,
+    capability dac_override,
+    @{PROC}/@{pid}/{uid_map,gid_map,setgroups} rw,
+    @{PROC}/@{pid}/{mountinfo,mounts,status,stat,cmdline,fd/,fd/*} r,
+    @{PROC}/@{pid}/attr/{apparmor/,}current r,
+    @{PROC}/filesystems r,
+    / r,
+    mount options=(rprivate) -> /,
+    mount fstype=fuse{,.gocryptfs} -> /run/user/[0-9]*/{,index-safe-test-*/XDG_RUNTIME_DIR/}Index/safe/,
+    umount /run/user/[0-9]*/{,index-safe-test-*/XDG_RUNTIME_DIR/}Index/safe/,
+    /dev/fuse rw,
+    /usr/bin/gocryptfs rix,
+    /usr/bin/fusermount{,3} rix,
+    /etc/{fuse.conf,passwd,group,mtab} r,
+    /usr/share/{mime,locale,qt6}/** r,
+    /sys/devices/system/cpu/** r,
+    /sys/fs/cgroup/** r,
+
+    # Transfers need both endpoints, including removable storage.
+    @{HOME}/ r,
+    owner @{HOME}/** rwkl,
+    owner /run/user/[0-9]*/ rw,
+    owner /run/user/[0-9]*/** rwkl,
+    /{media,mnt,run/media,tmp}/ r,
+    /{media,mnt,run/media,tmp}/** r,
+    owner /{media,mnt,run/media,tmp}/** rwkl,
+    deny @{HOME}/.{ssh,gnupg}/** rwkl,
+    deny /dev/{mem,kmem} rw,
+    deny @{PROC}/kcore r,
+    deny /sys/kernel/security/apparmor/** w,
+
+    include if exists <local/nitrux-index-safefolder>
+}

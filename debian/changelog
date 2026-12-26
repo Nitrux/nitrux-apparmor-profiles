@@ -1,3 +1,9 @@
+nitrux-apparmor-profiles (0.0.6) nitrux; urgency=medium
+
+  * Add an AppArmor profile for the Index Safe Folder helper.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Sat, 26 Dec 2026 06:30:20 -0600
+
 nitrux-apparmor-profiles (0.0.5) nitrux; urgency=medium
 
   * Add AppArmor profiles for eacv2-openrc and Waydroid host executables.
