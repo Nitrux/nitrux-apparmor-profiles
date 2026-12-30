@@ -1,3 +1,9 @@
+nitrux-apparmor-profiles (0.0.7) nitrux; urgency=medium
+
+  * Add an AppArmor profile for the Pix Safe Folder helper.
+
+ -- Uri Herrera <uri_herrera@nxos.org>  Tue, 29 Dec 2026 19:14:51 -0600
+
 nitrux-apparmor-profiles (0.0.6) nitrux; urgency=medium
 
   * Add an AppArmor profile for the Index Safe Folder helper.
